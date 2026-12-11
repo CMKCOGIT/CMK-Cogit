@@ -1588,7 +1588,7 @@ const MODEL_PREVIEW_DATA = {
     liveUrl: 'templates/landing/'
   },
   'portfolio': {
-    name: 'Portfólio Profissional',
+    name: 'Portfólio Essencial',
     tagLabel: 'PORTFÓLIO',
     category: 'Portfólio',
     description: 'Página única com estrutura fixa: apresentação, grade com até 6 trabalhos, sobre, até 3 serviços, depoimentos e contato.',
@@ -1627,10 +1627,70 @@ const MODEL_PREVIEW_DATA = {
     features: ['12 seções, com opção de ocultar as que não usar', 'Metodologia em 6 etapas e projetos com resultados', 'Indicadores, depoimentos com nota e logotipos de parceiros', '9 espaços de imagem com upload e enquadramento', 'Formulário com LGPD, política de privacidade e termos de uso', 'Responsivo em computador, tablet e celular'],
     previewImg: 'assets/videos/templates/landing-formal-poster.webp',
     liveUrl: 'templates/landing-formal/?personalizar'
+  },
+  'site-institucional-basico': {
+    name: 'Site Institucional Básico',
+    tagLabel: 'SITE',
+    category: 'Site institucional · Básico',
+    description: 'Site de uma página com apresentação, sobre nós (missão, visão e valores), serviços e contato com formulário, mais depoimentos e dúvidas frequentes opcionais. Você mesmo personaliza cores, fontes, imagens e textos com prévia em tempo real.',
+    audience: ['Pequenas empresas', 'Negócios locais', 'Prestadores de serviço', 'Primeiro site da empresa'],
+    features: ['6 seções, com opção de ocultar as que não usar', 'Formulário de contato com validação e LGPD', '8 paletas prontas ou suas cores em HEX', 'Fontes, tamanho do texto e formato dos botões', 'Seções e itens: ocultar, mostrar e mudar a ordem', 'Responsivo em computador, tablet e celular'],
+    previewImg: 'assets/videos/templates/institucional-basico-poster.webp',
+    liveUrl: 'templates/institucional-basico/?personalizar'
+  },
+  'site-institucional-intermediario': {
+    name: 'Site Institucional Intermediário',
+    tagLabel: 'SITE',
+    category: 'Site institucional · Intermediário',
+    description: 'Site completo de uma página: apresentação com banner, serviços, diferenciais, sobre nós com números, galeria de fotos, depoimentos e contato. Você mesmo personaliza cores, fontes, imagens e textos com prévia em tempo real.',
+    audience: ['Clínicas e consultórios', 'Escritórios e consultorias', 'Escolas e academias', 'Empresas de serviço'],
+    features: ['7 seções, com opção de ocultar as que não usar', 'Galeria de fotos e 7 espaços de imagem com upload', 'Serviços, diferenciais e depoimentos editáveis', 'Fontes, tamanho do texto e formato dos botões', 'Seções e itens: ocultar, mostrar e mudar a ordem', 'Responsivo em computador, tablet e celular'],
+    previewImg: 'assets/videos/templates/institucional-intermediario-poster.webp',
+    liveUrl: 'templates/institucional-intermediario/?personalizar'
+  },
+  'site-institucional-profissional': {
+    name: 'Site Institucional Profissional',
+    tagLabel: 'SITE',
+    category: 'Site institucional · Profissional',
+    description: 'Site institucional completo: apresentação com indicadores, clientes, sobre a empresa, serviços, diferenciais, como trabalhamos, projetos com resultados, números, galeria, depoimentos, equipe, dúvidas frequentes, chamada final e contato. Você mesmo personaliza tudo com prévia em tempo real.',
+    audience: ['Empresas B2B e de tecnologia', 'Indústria e engenharia', 'Consultorias', 'Empresas em crescimento'],
+    features: ['14 seções, com opção de ocultar as que não usar', 'Projetos com resultados, equipe e logotipos de clientes', '18 espaços de imagem com upload e enquadramento', 'Fontes, tamanho do texto e formato dos botões', 'Seções e itens: ocultar, mostrar e mudar a ordem', 'Formulário com LGPD e política de privacidade'],
+    previewImg: 'assets/videos/templates/institucional-profissional-poster.webp',
+    liveUrl: 'templates/institucional-profissional/?personalizar'
+  },
+  'portfolio-basico': {
+    name: 'Portfólio Básico',
+    tagLabel: 'PORTFÓLIO',
+    category: 'Portfólio · Básico',
+    description: 'Portfólio de uma página com apresentação pessoal, descrição profissional, grade de projetos e contato, mais depoimentos opcionais. Você mesmo personaliza cores, fontes, imagens e textos com prévia em tempo real.',
+    audience: ['Fotógrafos e designers', 'Autônomos e freelancers', 'Artistas e criadores', 'Primeiro portfólio online'],
+    features: ['5 seções, com opção de ocultar as que não usar', 'Grade com 6 projetos e 8 espaços de imagem', 'Contato por WhatsApp, e-mail e formulário', 'Fontes, tamanho do texto e formato dos botões', 'Seções e itens: ocultar, mostrar e mudar a ordem', 'Responsivo em computador, tablet e celular'],
+    previewImg: 'assets/videos/templates/portfolio-basico-poster.webp',
+    liveUrl: 'templates/portfolio-basico/?personalizar'
+  },
+  'portfolio-intermediario': {
+    name: 'Portfólio Intermediário',
+    tagLabel: 'PORTFÓLIO',
+    category: 'Portfólio · Intermediário',
+    description: 'Portfólio profissional com apresentação, sobre mim, habilidades, linha do tempo de experiências, projetos com tecnologias e links, recomendações e contato. Você mesmo personaliza cores, fontes, imagens e textos com prévia em tempo real.',
+    audience: ['Desenvolvedores e designers', 'Profissionais de marketing', 'Consultores', 'Quem busca novas oportunidades'],
+    features: ['7 seções, com opção de ocultar as que não usar', 'Habilidades e experiências em linha do tempo', 'Projetos com etiquetas e links para o trabalho', 'Fontes, tamanho do texto e formato dos botões', 'Seções e itens: ocultar, mostrar e mudar a ordem', 'Responsivo em computador, tablet e celular'],
+    previewImg: 'assets/videos/templates/portfolio-intermediario-poster.webp',
+    liveUrl: 'templates/portfolio-intermediario/?personalizar'
+  },
+  'portfolio-profissional': {
+    name: 'Portfólio Profissional',
+    tagLabel: 'PORTFÓLIO',
+    category: 'Portfólio · Profissional',
+    description: 'Portfólio completo: apresentação, projetos em destaque, trabalhos com filtro por categoria, sobre, serviços, experiências, especialidades, depoimentos, imprensa e prêmios e contato. Você mesmo personaliza tudo com prévia em tempo real.',
+    audience: ['Arquitetos e designers de interiores', 'Estúdios e agências', 'Fotógrafos e artistas', 'Profissionais consolidados'],
+    features: ['10 seções, com opção de ocultar as que não usar', 'Trabalhos com filtro por categoria', '17 espaços de imagem com upload e enquadramento', 'Fontes, tamanho do texto e formato dos botões', 'Seções e itens: ocultar, mostrar e mudar a ordem', 'Responsivo em computador, tablet e celular'],
+    previewImg: 'assets/videos/templates/portfolio-profissional-poster.webp',
+    liveUrl: 'templates/portfolio-profissional/?personalizar'
   }
 };
 
-// Níveis de modelo pronto por serviço (básico, intermediário e formal), mostrados como
+// Níveis de modelo pronto por serviço (básico, intermediário e formal/profissional), mostrados como
 // seletor no topo do modal de prévia. Abrir a prévia pelo id do serviço mostra o primeiro nível.
 // Serviço sem entrada aqui segue com um único modelo.
 const MODEL_TIERS = {
@@ -1638,6 +1698,16 @@ const MODEL_TIERS = {
     { id: 'landing-page-basica', label: 'Básico' },
     { id: 'landing-page-profissional', label: 'Intermediário' },
     { id: 'landing-page-formal', label: 'Formal' }
+  ],
+  'site-institucional': [
+    { id: 'site-institucional-basico', label: 'Básico' },
+    { id: 'site-institucional-intermediario', label: 'Intermediário' },
+    { id: 'site-institucional-profissional', label: 'Profissional' }
+  ],
+  'portfolio': [
+    { id: 'portfolio-basico', label: 'Básico' },
+    { id: 'portfolio-intermediario', label: 'Intermediário' },
+    { id: 'portfolio-profissional', label: 'Profissional' }
   ]
 };
 function modelTiersFor(id) {

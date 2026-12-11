@@ -1,12 +1,13 @@
 // Aplica templates/<nome>/site.config.json às páginas: indexação, canonical, Open Graph,
 // robots.txt, sitemap.xml, endpoint do formulário e arquivos da hospedagem.
-// Uso: node tools/templates/configure.mjs [portfolio|institucional|landing|landing-basica|landing-profissional|landing-formal]   (sem argumento: todos)
+// Uso: node tools/templates/configure.mjs [nome da pasta em templates/]   (sem argumento: todos)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
 const repo = path.resolve(import.meta.dirname, '../..');
-const names = process.argv[2] ? [process.argv[2]] : ['portfolio', 'institucional', 'landing', 'landing-basica', 'landing-profissional', 'landing-formal'];
+const names = process.argv[2] ? [process.argv[2]] : ['portfolio', 'institucional', 'landing', 'landing-basica', 'landing-profissional', 'landing-formal',
+  'institucional-basico', 'institucional-intermediario', 'institucional-profissional', 'portfolio-basico', 'portfolio-intermediario', 'portfolio-profissional'];
 
 for (const name of names) {
   const dir = path.join(repo, 'templates', name);

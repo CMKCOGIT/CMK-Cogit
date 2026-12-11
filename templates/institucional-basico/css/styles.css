@@ -1,0 +1,40 @@
+/*
+  Site Institucional Básico (modelo pronto · nível básico).
+  Estrutura comum em css/base.css (não edite aqui). Este arquivo guarda só a identidade do nível:
+  fontes, cantos, tamanhos e detalhes visuais. As 6 cores vêm de <style id="lp-theme"> no index.html,
+  que o painel "Personalizar" atualiza.
+*/
+@font-face { font-family: "Public Sans"; src: url("../fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Sans Fallback"; src: local("Arial"); size-adjust: 104%; }
+
+:root {
+  --c-primary: #0b6e4f;
+  --c-secondary: #e7f2ec;
+  --c-accent: #f5b301;
+  --c-bg: #ffffff;
+  --c-heading: #0d1f17;
+  --c-text: #4a5a52;
+  --font-head: "Public Sans", "Sans Fallback", system-ui, sans-serif;
+  --font-body: "Public Sans", "Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --max: 1140px;
+}
+
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.03em; }
+h3 { font-weight: 700; letter-spacing: -0.015em; }
+
+/* Início com fundo suave e imagem arredondada */
+.hero-soft { background: linear-gradient(180deg, var(--surface) 0%, var(--c-bg) 100%); }
+.hero-soft .slot { border-radius: 28px 28px 28px 6px; box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--c-primary) 60%, transparent); }
+
+/* Sobre com missão, visão e valores */
+#sobre .slot { border-radius: 6px 28px 28px 28px; }
+
+/* Serviços: cartões com faixa de destaque */
+.card { position: relative; overflow: hidden; border: 0; box-shadow: 0 1px 0 var(--line), 0 18px 40px -30px rgb(0 0 0 / .35); }
+.card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--c-accent); transform: scaleX(.18); transform-origin: left; transition: transform .3s ease; }
+.card:hover::before { transform: scaleX(1); }
+.card-icon { border-radius: 50%; }
+
+.footer { --dark: color-mix(in srgb, var(--c-heading) 92%, var(--c-primary)); }

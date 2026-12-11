@@ -1,0 +1,59 @@
+/*
+  Portfólio Profissional (modelo pronto · nível profissional).
+  Estrutura comum em css/base.css (não edite aqui). Este arquivo guarda só a identidade do nível.
+  As 6 cores vêm de <style id="lp-theme"> no index.html, que o painel "Personalizar" atualiza.
+*/
+@font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/bricolage-grotesque-latin-opsz-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("../fonts/figtree-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Sans Fallback"; src: local("Arial"); size-adjust: 100%; }
+
+:root {
+  --c-primary: #8a4b2f;
+  --c-secondary: #f1e8de;
+  --c-accent: #2f5d50;
+  --c-bg: #faf7f2;
+  --c-heading: #1c1714;
+  --c-text: #5a4f47;
+  --font-head: "Bricolage Grotesque", "Sans Fallback", system-ui, sans-serif;
+  --font-body: "Figtree", "Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 999px;
+  --radius-lg: 8px;
+  --max: 1240px;
+  --fs-h1: clamp(2.6rem, 6.4vw, 5.6rem);
+  --fs-h2: clamp(2rem, 3.6vw, 3rem);
+}
+
+h1, h2 { font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+.brand-mark { border-radius: 50%; }
+.eyebrow { color: var(--c-accent); }
+
+/* Início: frase grande e foto panorâmica */
+.hero-statement .hero-copy { display: grid; grid-template-columns: 1.4fr 1fr; column-gap: clamp(32px, 6vw, 96px); align-items: end; }
+.hero-statement .eyebrow, .hero-statement h1 { grid-column: 1 / -1; }
+.hero-statement h1 { max-width: 15ch; }
+.hero-statement .lead { margin: 0; }
+.hero-statement .hero-actions { justify-content: flex-end; }
+.hero-statement .hero-banner { margin-top: clamp(36px, 5vw, 64px); border-radius: var(--radius-lg); }
+
+/* Projetos em destaque: duas imagens e texto, alternando os lados */
+.featured-list { display: grid; gap: clamp(56px, 8vw, 104px); }
+.featured { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.featured:nth-child(even) .featured-media { order: 2; }
+.featured-media { position: relative; padding: 0 12% 12% 0; }
+.featured-detail { position: absolute; right: 0; bottom: 0; width: 34%; border: 6px solid var(--c-bg); }
+.featured h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -0.03em; }
+.featured-place { margin: 0; font-size: .92rem; }
+
+/* Trabalhos por categoria */
+.project .slot { margin-bottom: 14px; }
+.project h3 { margin-bottom: .2em; }
+.filter[aria-pressed="true"] { background: var(--c-primary); border-color: var(--c-primary); color: var(--c-on-primary); }
+
+#servicos .card { background: transparent; border-color: var(--line-strong); }
+
+@media (max-width: 900px) {
+  .hero-statement .hero-copy { grid-template-columns: 1fr; row-gap: 24px; }
+  .hero-statement .hero-actions { justify-content: flex-start; }
+  .featured { grid-template-columns: 1fr; }
+  .featured:nth-child(even) .featured-media { order: 0; }
+}

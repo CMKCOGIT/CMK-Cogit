@@ -1,6 +1,7 @@
-/* Modelos prontos de landing page CMKCOGIT: comportamento do site publicado. Sem dependências.
+/* Modelos prontos CMKCOGIT (landing page, site institucional e portfólio): comportamento do site
+   publicado. Sem dependências.
    Fonte única: tools/templates/base/landing-site.js (cópia idêntica em cada modelo, em js/site.js).
-   Menu do celular, cabeçalho ao rolar, revelação das seções e espaços de imagem. */
+   Menu do celular, cabeçalho ao rolar, revelação das seções, espaços de imagem e filtro de categorias. */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -73,12 +74,27 @@
   // Revelação ao rolar (desligada para quem prefere menos movimento).
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) {
-    var targets = document.querySelectorAll('.section-head, .about-copy, .slot-about, .card, .benefit, .quote, .testimonials-side, .cta-box, .work, .area, .person, [data-reveal]');
+    var targets = document.querySelectorAll('.section-head, .about-copy, .slot-about, .card, .benefit, .quote, .testimonials-side, .cta-box, .work, .area, .person, .step, .project, .xp, [data-reveal]');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
     targets.forEach(function (t) { t.classList.add('reveal'); io.observe(t); });
   }
+
+  // Filtro de categorias (portfólio): <div data-filters="id-da-lista"> com botões data-filter="todos|c1|c2..."
+  // e itens data-cat="c1" dentro da lista. O nome de cada categoria é um texto editável (data-k).
+  document.querySelectorAll('[data-filters]').forEach(function (bar) {
+    var list = document.getElementById(bar.getAttribute('data-filters'));
+    if (!list) return;
+    bar.hidden = false;
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-filter]');
+      if (!b) return;
+      var f = b.getAttribute('data-filter');
+      bar.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      list.querySelectorAll('[data-cat]').forEach(function (it) { it.classList.toggle('is-filtered', f !== 'todos' && it.getAttribute('data-cat') !== f); });
+    });
+  });
 
   // Formulário de contato (quando o modelo tem um). Com data-endpoint (gravado pelo configure.mjs),
   // envia JSON por POST; sem ele, abre o WhatsApp do rodapé com a mensagem pronta ou, sem WhatsApp, o e-mail.

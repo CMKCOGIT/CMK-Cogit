@@ -1,0 +1,54 @@
+/*
+  Site Institucional Intermediário (modelo pronto · nível intermediário).
+  Estrutura comum em css/base.css (não edite aqui). Este arquivo guarda só a identidade do nível.
+  As 6 cores vêm de <style id="lp-theme"> no index.html, que o painel "Personalizar" atualiza.
+*/
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-latin-opsz-normal.woff2") format("woff2-variations"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-latin-opsz-italic.woff2") format("woff2-variations"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Serif Fallback"; src: local("Georgia"); size-adjust: 96%; }
+@font-face { font-family: "Sans Fallback"; src: local("Arial"); size-adjust: 104%; }
+
+:root {
+  --c-primary: #2f6f73;
+  --c-secondary: #e6f0ef;
+  --c-accent: #e07a5f;
+  --c-bg: #fbfaf7;
+  --c-heading: #13292b;
+  --c-text: #4b5d5f;
+  --font-head: "Newsreader", "Serif Fallback", Georgia, serif;
+  --font-body: "Public Sans", "Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 999px;
+  --radius-lg: 22px;
+  --fs-h1: clamp(2.5rem, 5.4vw, 4.4rem);
+  --fs-h2: clamp(1.9rem, 3.4vw, 2.8rem);
+}
+
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.015em; }
+h3 { font-family: var(--font-body); font-weight: 700; font-size: 1.12rem; letter-spacing: -0.005em; }
+.brand { font-weight: 600; font-size: 1.3rem; }
+.brand-mark { border-radius: 50%; }
+.eyebrow { letter-spacing: .14em; }
+.field input, .field textarea, .faq details, .mvv li { border-radius: 14px; }
+.menu-btn { border-radius: 50%; }
+
+/* Início centralizado com foto larga abaixo */
+.hero-center { padding-top: clamp(48px, 7vw, 96px); background: radial-gradient(80% 60% at 50% 0%, var(--surface), var(--c-bg)); }
+.hero-center h1 em, .hero-center h1 { font-style: normal; }
+.hero-banner { margin-top: clamp(40px, 6vw, 72px); border-radius: 32px; }
+
+/* Especialidades: cartões centralizados e leves */
+#servicos .card { align-items: center; text-align: center; background: color-mix(in srgb, var(--c-bg) 60%, #fff); }
+#servicos .card-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--c-secondary); }
+#servicos .card .link-arrow { margin-inline: auto; }
+
+/* Diferenciais em cartões */
+.benefit { padding: 24px; border: 0; border-radius: var(--radius-lg); background: var(--c-bg); }
+.benefits { gap: 16px; }
+.benefit-icon { background: var(--c-accent); color: var(--c-on-accent); }
+
+/* Galeria com cantos generosos */
+.gallery .slot { border-radius: 20px; }
+.gallery figcaption { font-family: var(--font-head); font-size: 1.1rem; font-style: italic; }
+
+.facts strong { font-weight: 500; }

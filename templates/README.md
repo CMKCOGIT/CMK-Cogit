@@ -10,6 +10,12 @@ Três sites estáticos e independentes, vendidos como **Modelos prontos**. Um mo
 | `landing-profissional/` | Landing Page Profissional (nível intermediário) | 1 página, 8 seções: cabeçalho, banner, sobre, serviços (3 com foto), diferenciais (4), depoimentos (3 + foto), chamada para ação e rodapé. Tem o painel **Personalizar** (ver abaixo) | Florescer Nutrição, nutricionista |
 | `landing-formal/` | Landing Page Corporativa (nível formal) | 1 página, 12 seções: cabeçalho, apresentação (proposta de valor), sobre (história, atuação, missão/visão/valores, propósito, compromisso), serviços e soluções (4), diferenciais (6), metodologia (6 etapas), projetos (3), indicadores (opcional, só dados reais), depoimentos com nota, case e logotipos de parceiros, perguntas frequentes (6), contato e rodapé com privacidade e termos. Tem o painel **Personalizar** | Monteiro Engenharia & Consultoria |
 | `institucional/` | Site Institucional Essencial | 4 páginas: Início (serviços, diferenciais, casos, depoimentos, proposta), Sobre, Serviços (até 6 + dúvidas) e Contato | Arrimo Contabilidade |
+| `institucional-basico/` | Site Institucional Básico | 1 página: início, sobre nós (missão, visão e valores), serviços (3), contato e rodapé; depoimentos e dúvidas frequentes opcionais. Painel **Personalizar** | Solaris Energia Solar |
+| `institucional-intermediario/` | Site Institucional Intermediário | 1 página: início com banner, serviços (6), diferenciais (4), sobre nós com números, galeria (5 fotos), contato e rodapé; depoimentos opcionais. Painel **Personalizar** | Bem Viver Clínica |
+| `institucional-profissional/` | Site Institucional Profissional | 1 página, 14 seções: início com indicadores, clientes, a empresa, serviços (6), diferenciais, como trabalhamos (4 etapas), projetos com resultado (3), números, galeria, depoimentos, dúvidas, chamada final, contato e rodapé; equipe opcional. Painel **Personalizar** | Nexo Soluções em TI |
+| `portfolio-basico/` | Portfólio Básico | 1 página: apresentação pessoal, descrição profissional, projetos (6), contato e rodapé; depoimentos opcionais. Painel **Personalizar** | Marina Costa, fotógrafa |
+| `portfolio-intermediario/` | Portfólio Intermediário | 1 página: apresentação, sobre mim, habilidades (3 grupos), experiências (linha do tempo), projetos (4, com etiquetas e links), contato e rodapé; recomendações opcionais. Painel **Personalizar** | Rafael Moreira, desenvolvedor |
+| `portfolio-profissional/` | Portfólio Profissional | 1 página, 10 seções: apresentação, projetos em destaque (2), trabalhos com filtro por categoria (6), sobre, serviços, experiências, especialidades, depoimentos, contato e rodapé; imprensa e prêmios opcional. Painel **Personalizar** | Helena Prado, arquiteta |
 
 Os três usam **o mesmo** `css/styles.css` e o mesmo `js/main.js` (fontes em `tools/templates/base/`). Só `css/tokens.css` muda de um modelo para outro, e de um cliente para outro.
 
@@ -60,6 +66,28 @@ O botão **Personalizar** abre o painel (`?personalizar` na URL abre direto no c
 
 A personalização fica salva no navegador de quem edita: textos e cores no `localStorage`, imagens no IndexedDB.
 
+## Site Institucional e Portfólio por nível
+
+Site Institucional e Portfólio também têm três níveis de modelo pronto: **básico**, **intermediário** e **profissional** (`institucional-*/` e `portfolio-*/`). No site, ficam em `MODEL_TIERS['site-institucional']` e `MODEL_TIERS['portfolio']` (`js/components.js`): a etapa **Modelo** do "Monte sua solução" mostra só os três da modalidade escolhida. As páginas `solucoes/modelos-site-institucional.html` e `solucoes/modelos-portfolio.html` mostram os três lado a lado. Os modelos antigos `institucional/` e `portfolio/` continuam no repositório, fora do seletor.
+
+Os seis usam o **mesmo painel** e o **mesmo script** das landing pages (`landing-editor.js` e `landing-site.js`) e uma base de CSS comum, `tools/templates/base/model-base.css` (copiada para `css/base.css` pelo `sync-landing.mjs`). O `css/styles.css` de cada um tem só as fontes e a personalidade visual. O HTML, as páginas de apoio e os arquivos de publicação são gerados por:
+
+```sh
+python3 tools/templates/build-tiers.py          # gera os 6 modelos (conteúdo no dicionário MODELS)
+node tools/templates/sync-landing.mjs           # copia editor, script e CSS base
+node tools/templates/configure.mjs              # metadados de publicação
+python3 tools/templates/build-tiers.py --check  # confere se está atualizado
+```
+
+Além do que o painel já fazia nas landing pages, ele ganhou recursos que valem para **todos** os modelos com painel:
+
+- **Fontes:** fonte dos títulos e dos textos (7 estilos com fontes do sistema, sem download), tamanho dos textos e formato dos botões (retos, suaves ou arredondados).
+- **Seções opcionais** (`data-optional` na seção): começam ocultas e o cliente marca para adicionar.
+- **Ordem:** setas para subir e descer as seções (o menu acompanha) e os itens das listas (`data-items="grupo"` com `data-item="id"` em cada item). Cada item também pode ser ocultado, mantendo pelo menos um visível.
+- **Filtro por categoria** (portfólio profissional): `data-filters="lista"` nos botões e `data-cat` nos itens.
+
+A personalização enviada leva `estilo`, `estiloNomes` e `ordem` (com a ordem original em `padroes.ordem`). A plataforma mostra fontes, botões e a ordem alterada no resumo do pedido, e o arquivo final sai com tudo aplicado.
+
 ## Rodar localmente
 
 ```sh
@@ -67,6 +95,9 @@ node tools/templates/serve.mjs --all
 # portfolio      http://localhost:5101/
 # institucional  http://localhost:5102/
 # landing        http://localhost:5103/
+# landing-profissional 5104, landing-basica 5105, landing-formal 5106,
+# institucional-basico 5107, -intermediario 5108, -profissional 5109,
+# portfolio-basico 5110, -intermediario 5111, -profissional 5112
 ```
 
 O servidor imita uma hospedagem estática: serve cada template na raiz e responde `404.html` com status 404.

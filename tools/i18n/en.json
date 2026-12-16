@@ -2596,7 +2596,18 @@
     "Serviços, diferenciais e depoimentos editáveis": "Editable services, differentiators and testimonials",
     "Projetos com etiquetas e links para o trabalho": "Projects with tags and links to the work",
     "Modelos de site institucional": "Business website templates",
-    "Modelos de portfólio": "Portfolio templates"
+    "Modelos de portfólio": "Portfolio templates",
+    "Tem um cupom de desconto?": "Have a discount coupon?",
+    "Digite o código": "Enter the code",
+    "Aplicar cupom": "Apply coupon",
+    "Conferindo...": "Checking...",
+    "Remover cupom": "Remove coupon",
+    "Cupom removido.": "Coupon removed.",
+    "Digite o código do cupom.": "Enter the coupon code.",
+    "Cupom inválido ou indisponível. Confira o código.": "Invalid or unavailable coupon. Check the code.",
+    "Não foi possível conferir o cupom agora. Verifique a conexão e tente de novo.": "We could not check the coupon right now. Check your connection and try again.",
+    "Não foi possível conferir o cupom agora. Tente de novo em instantes.": "We could not check the coupon right now. Try again in a moment.",
+    "O cupom vai junto para a plataforma e o desconto entra no pagamento, sobre o valor aprovado pela equipe.": "The coupon goes with you to the platform and the discount is applied at payment, on the price approved by the team."
   },
   "patterns": [
     [
@@ -2759,6 +2770,30 @@
       "Combinação (.+): −(R\\$ [\\d.,]+) \\((\\d+)% de desconto\\)",
       "$1 combo: −$2 ($3% off)",
       true
+    ],
+    [
+      "Cupom ([A-Z0-9_-]+) aplicado com sucesso!",
+      "Coupon $1 applied successfully!"
+    ],
+    [
+      "Cupom ([A-Z0-9_-]+) aplicado",
+      "Coupon $1 applied"
+    ],
+    [
+      "([\\d,]+%) de desconto em serviços abaixo de (R\\$ [\\d.,]+) e ([\\d,]+%) a partir de (R\\$ [\\d.,]+)\\.",
+      "$1 off services under $2 and $3 from $4."
+    ],
+    [
+      "([\\d,]+%) de desconto sobre o valor do serviço\\.",
+      "$1 off the service price."
+    ],
+    [
+      "([\\d,]+%) de desconto: − (R\\$ [\\d.,]+)\\. Novo total: (R\\$ [\\d.,]+)\\.",
+      "$1 off: − $2. New total: $3."
+    ],
+    [
+      "([\\d,]+%) de desconto: − (R\\$ [\\d.,]+) sobre a estimativa \\(a partir de (R\\$ [\\d.,]+)\\)\\.",
+      "$1 off: − $2 on the estimate (from $3)."
     ]
   ],
   "phrases": {

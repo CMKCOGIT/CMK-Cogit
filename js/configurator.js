@@ -154,6 +154,12 @@ const ConfiguratorApp = (() => {
     if (state.selectedServices.some(entry => entry.serviceId === 'diagnostico')) return {type:'free',value:0};
     return { type: 'pending', value: null };
   }
+  // Valor sobre o qual a prévia do cupom é calculada (a plataforma aplica sobre o valor aprovado)
+  function cupomBase() {
+    const total = calculateTotal();
+    if (!(total.value > 0)) return { valor: null };
+    return { valor: total.value, aPartirDe: total.type !== 'fixed' };
+  }
   function estimate(short) {
     const total = calculateTotal();
     if (total.type === 'free') return 'Gratuito';
@@ -375,7 +381,7 @@ const ConfiguratorApp = (() => {
     const howItWorks = needsValidation
       ? 'Na plataforma você entra ou cria sua conta e a solicitação vai para a validação técnica. Quando a equipe confirmar escopo e valor, o pagamento é liberado lá mesmo.'
       : 'O preço já está fechado. Na plataforma você entra ou cria sua conta, confere o resumo e paga com Pix, cartão ou boleto pelo Mercado Pago.';
-    return '<section class="cfg-step cfg-final" data-step="5">' + heading('Configuração concluída', 'Sua solução está pronta para avançar.', needsValidation ? 'A equipe valida os detalhes técnicos antes de confirmar escopo, prazo e investimento.' : 'Escopo e investimento já estão definidos para esta configuração.') + '<div class="cfg-final-estimate"><span>Investimento inicial</span><strong>' + totalHtml() + '</strong><p>Valores consideram o escopo selecionado. Todo projeto inclui 1 mês de suporte gratuito; o suporte escolhido começa depois desse período.</p></div><div class="cfg-next-path"><span class="cfg-path-dot"></span><div><strong>Próximo passo</strong><p>' + (needsValidation ? 'Validação técnica na plataforma COGIT e liberação do pagamento.' : 'Pagamento seguro na plataforma COGIT.') + '</p></div></div><form class="cfg-form" id="cfg-contact-form" novalidate><div class="cfg-form-heading"><h3>Continuar na plataforma COGIT</h3><p>' + howItWorks + '</p></div><div class="cfg-form-grid"><div class="form-group full-width"><label class="form-label" for="cfg-notes">Algo importante sobre o projeto? (opcional)</label><textarea class="form-textarea" maxlength="2000" id="cfg-notes" name="notes" placeholder="Contexto, prazo ou necessidade específica..." rows="3"></textarea></div></div><p id="cfg-contact-status" class="form-status" role="status"></p><button class="btn btn-primary btn-lg cfg-submit-btn" type="submit" id="cfg-submit">Continuar na plataforma <span aria-hidden="true"><i class="bi bi-arrow-right"></i></span></button><p class="cfg-inline-note"><span aria-hidden="true"><i class="bi bi-shield-check"></i></span> Sua seleção vai junto e fica salva até você entrar. O valor é conferido novamente pela plataforma antes do pagamento.</p></form></section>';
+    return '<section class="cfg-step cfg-final" data-step="5">' + heading('Configuração concluída', 'Sua solução está pronta para avançar.', needsValidation ? 'A equipe valida os detalhes técnicos antes de confirmar escopo, prazo e investimento.' : 'Escopo e investimento já estão definidos para esta configuração.') + '<div class="cfg-final-estimate"><span>Investimento inicial</span><strong>' + totalHtml() + '</strong><p>Valores consideram o escopo selecionado. Todo projeto inclui 1 mês de suporte gratuito; o suporte escolhido começa depois desse período.</p></div><div class="cfg-next-path"><span class="cfg-path-dot"></span><div><strong>Próximo passo</strong><p>' + (needsValidation ? 'Validação técnica na plataforma COGIT e liberação do pagamento.' : 'Pagamento seguro na plataforma COGIT.') + '</p></div></div><form class="cfg-form" id="cfg-contact-form" novalidate><div class="cfg-form-heading"><h3>Continuar na plataforma COGIT</h3><p>' + howItWorks + '</p></div><div class="cfg-form-grid"><div class="form-group full-width"><label class="form-label" for="cfg-notes">Algo importante sobre o projeto? (opcional)</label><textarea class="form-textarea" maxlength="2000" id="cfg-notes" name="notes" placeholder="Contexto, prazo ou necessidade específica..." rows="3"></textarea></div></div><div id="cfg-cupom"></div><p id="cfg-contact-status" class="form-status" role="status"></p><button class="btn btn-primary btn-lg cfg-submit-btn" type="submit" id="cfg-submit">Continuar na plataforma <span aria-hidden="true"><i class="bi bi-arrow-right"></i></span></button><p class="cfg-inline-note"><span aria-hidden="true"><i class="bi bi-shield-check"></i></span> Sua seleção vai junto e fica salva até você entrar. O valor é conferido novamente pela plataforma antes do pagamento.</p></form></section>';
   }
   // de/por acessível: o leitor de tela lê "de R$ 500, por R$ 400"; o riscado fica aria-hidden
   function dePor(de, por) {
@@ -453,6 +459,8 @@ const ConfiguratorApp = (() => {
     document.getElementById('cfg-next')?.addEventListener('click', goNext);
     containerEl.querySelector('[data-mobile-next]')?.addEventListener('click', goNext);
     document.getElementById('cfg-contact-form')?.addEventListener('submit', submitConfiguration);
+    // cupom de desconto: conferido na plataforma e levado junto no link (CogitHandoff.campoCupom)
+    if (typeof CogitHandoff !== 'undefined' && CogitHandoff.campoCupom) CogitHandoff.campoCupom(document.getElementById('cfg-cupom'), { valor: cupomBase });
     document.getElementById('cfg-restart')?.addEventListener('click', () => { if (typeof CogitHandoff !== 'undefined') CogitHandoff.limparSessao(); reset(); });
   }
   function toggleObjective(id) {

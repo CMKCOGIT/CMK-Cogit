@@ -1454,6 +1454,7 @@ function renderHeroInteractive() {
             <dl class="dx-aside-facts"><div><dt>Prazo</dt><dd>${prazo}</dd></div></dl>
             <h4 class="dx-kicker">Próximos passos</h4>
             <ol class="dx-next">${steps.map(s => `<li>${s}</li>`).join('')}</ol>
+            ${total > 0 ? '<div class="dx-cupom" id="dx-cupom"></div>' : ''}
             <button type="button" class="dx-btn dx-btn--primary dx-btn--block" id="hero-btn-plataforma"><span>${!needsPers ? 'Continuar na plataforma' : 'Concluir e enviar para a CMKCOGIT'}</span>${DX_ICON.right}</button>
             <p class="dx-personalize-status" data-dx-send-status role="status" hidden></p>
             <p class="dx-reassure">Você revisa tudo antes de qualquer pagamento.</p>
@@ -1489,6 +1490,8 @@ function renderHeroInteractive() {
     const previewBtn = container.querySelector('[data-dx-action="preview"]');
     if (previewBtn) previewBtn.addEventListener('click', () => (variantData ? openModelPreviewModal(previewId) : showModelPreview(selectedSvc)));
 
+    // cupom de desconto: conferido na plataforma e levado junto no link (CogitHandoff.campoCupom)
+    if (typeof CogitHandoff !== 'undefined' && CogitHandoff.campoCupom) CogitHandoff.campoCupom(container.querySelector('#dx-cupom'), { valor: () => ({ valor: total > 0 ? total : null, aPartirDe: anyFrom }) });
     const platformBtn = document.getElementById('hero-btn-plataforma');
     const sendStatusEl = container.querySelector('[data-dx-send-status]');
     function sendStatus(msg, ok) { sendStatusEl.textContent = msg || ''; sendStatusEl.hidden = !msg; sendStatusEl.classList.toggle('is-ok', !!ok); }

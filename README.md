@@ -65,6 +65,22 @@ node tools/check.mjs
 
 Os atalhos `npm run dev` e `npm run check` executam esses mesmos comandos.
 
+**Responsividade (rode antes de publicar qualquer mudança de layout):** `npm run responsividade` abre o site num
+navegador de verdade (Playwright + Chromium) em 10 larguras, de 320 a 1440 px, e confere todas as páginas (português,
+inglês e modelos) e os fluxos inteiros do **Monte sua solução**: cada solução do diagnóstico, etapa por etapa até o
+**Resumo (etapa 6)**, com e sem cupom aplicado, o configurador até a etapa final e o menu do celular aberto. Falha
+(código 1) se a página rolar na horizontal, se algum elemento sair da tela ou se algum texto ficar cortado, e grava o
+resultado em `docs/responsividade.json`. `--rapido` testa só celular (320, 375 e 414 px); `--fotos` guarda as capturas
+em `docs/responsividade/` (fora do git). Foi ela que pegou o Resumo saindo da tela no celular (dezembro de 2026): a
+grade do resumo não deixava a coluna encolher (`minmax(0, 1fr)` em `.dx-result`, `.dx-aside` e `.dx-choices`).
+
+**Cupom de desconto no Monte sua solução:** no Resumo (diagnóstico) e na etapa final (configurador), o campo
+"Tem um cupom de desconto?" confere o código na plataforma (`GET https://app.cmkcogit.com.br/api/solicitacoes?cupom=`),
+mostra o desconto (10% abaixo de R$ 1.000, 20% a partir de R$ 1.000) e guarda o cupom neste navegador por 7 dias
+(`cogit_cupom_v1`). Ao clicar em "Continuar na plataforma", só o código vai no link (`cupom` no `#cfg=`); a plataforma
+confere de novo, guarda na solicitação e aplica o desconto no pagamento, sobre o valor aprovado pela equipe
+(`js/handoff.js` > `campoCupom`).
+
 ## Arquivos para manutenção
 
 - `css/refinements.css`: ajustes compartilhados e cores dos cards. A paleta principal permanece em `css/variables.css`.

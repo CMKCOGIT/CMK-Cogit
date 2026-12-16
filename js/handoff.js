@@ -6,6 +6,10 @@
  *   nunca é usado para cobrar).
  * - Guarda neste navegador, por 7 dias, só a seleção do configurador (objetivos, soluções,
  *   complementos e etapa). Textos livres e dados pessoais não são guardados.
+ * - Cupom de desconto (fim do "Monte sua solução"): o código é conferido na plataforma
+ *   (GET /api/solicitacoes?cupom=), fica guardado neste navegador por 7 dias e vai no link
+ *   (campo "cupom"). A plataforma confere de novo e aplica o desconto no pagamento, sobre o
+ *   valor aprovado pela equipe (o desconto mostrado aqui é só uma prévia).
  */
 window.CogitHandoff = (() => {
   'use strict';
@@ -16,6 +20,7 @@ window.CogitHandoff = (() => {
 
   const KEY_SESSAO = 'cogit_cfg_sessao_v1';
   const KEY_REF = 'cogit_cfg_ref_v1';
+  const KEY_CUPOM = 'cogit_cupom_v1';
   const TTL = 7 * 24 * 60 * 60 * 1000;
 
   function base64url(texto) {
@@ -67,7 +72,9 @@ window.CogitHandoff = (() => {
       diagnostico: cfg.diagnostico || null,
       estimativa: cfg.estimativa || '',
       // Black da Cogit: só a marca (o servidor confere a data e calcula o preço)
-      ...(cfg.promo === 'black-2026' ? { promo: 'black-2026' } : {})
+      ...(cfg.promo === 'black-2026' ? { promo: 'black-2026' } : {}),
+      // cupom conferido e guardado neste navegador: só o código (a plataforma confere e calcula)
+      ...(cupomSalvo() ? { cupom: cupomSalvo().codigo } : {})
     };
   }
 
@@ -128,5 +135,120 @@ window.CogitHandoff = (() => {
     try { localStorage.removeItem(KEY_SESSAO); } catch (_) {}
   }
 
-  return { appUrl: APP_URL, montar, link, irParaPlataforma, enviarComPersonalizacao, salvarSessao, lerSessao, limparSessao };
+  // ---------------- Cupom de desconto ----------------
+  const FORMATO_CUPOM = /^[A-Z0-9_-]{3,40}$/;
+  const normalizarCupom = codigo => String(codigo || '').replace(/\s+/g, '').toUpperCase();
+  const tr = texto => (typeof window.cogitT === 'function' ? window.cogitT(texto) : texto);
+  const brl = valor => Number(valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/ /g, ' ');
+  const pct = valor => Number(valor).toLocaleString('pt-BR') + '%';
+  const esc = texto => String(texto).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function cupomSalvo() {
+    try {
+      const c = JSON.parse(localStorage.getItem(KEY_CUPOM));
+      if (c && c.expira > Date.now() && FORMATO_CUPOM.test(c.codigo) && Number(c.percentual) > 0) return c;
+    } catch (_) { /* inválido */ }
+    return null;
+  }
+  function salvarCupom(cupom) {
+    try { localStorage.setItem(KEY_CUPOM, JSON.stringify(Object.assign({}, cupom, { expira: Date.now() + TTL }))); } catch (_) {}
+  }
+  function removerCupom() {
+    try { localStorage.removeItem(KEY_CUPOM); } catch (_) {}
+  }
+
+  // % do cupom para um serviço deste valor (mesma regra da plataforma: a faixa é inclusiva)
+  function percentualDoCupom(cupom, base) {
+    const temFaixa = cupom.valor_faixa != null && cupom.percentual_faixa != null;
+    return Number(temFaixa && Math.round(base * 100) >= Math.round(cupom.valor_faixa * 100) ? cupom.percentual_faixa : cupom.percentual);
+  }
+  function regraDoCupom(cupom) {
+    if (cupom.valor_faixa == null || cupom.percentual_faixa == null) return tr(pct(cupom.percentual) + ' de desconto sobre o valor do serviço.');
+    return tr(pct(cupom.percentual) + ' de desconto em serviços abaixo de ' + brl(cupom.valor_faixa) + ' e ' + pct(cupom.percentual_faixa) + ' a partir de ' + brl(cupom.valor_faixa) + '.');
+  }
+
+  // Confere o código na plataforma. { valido, cupom?, erro? }. Válido: já fica guardado.
+  async function conferirCupom(codigoDigitado) {
+    const codigo = normalizarCupom(codigoDigitado);
+    if (!codigo) return { valido: false, erro: tr('Digite o código do cupom.') };
+    if (!FORMATO_CUPOM.test(codigo)) return { valido: false, erro: tr('Cupom inválido ou indisponível. Confira o código.') };
+    let r;
+    try {
+      const resp = await fetch(APP_URL + '/api/solicitacoes?cupom=' + encodeURIComponent(codigo), { method: 'GET', credentials: 'omit', cache: 'no-store' });
+      r = await resp.json();
+    } catch (_) {
+      return { valido: false, falhou: true, erro: tr('Não foi possível conferir o cupom agora. Verifique a conexão e tente de novo.') };
+    }
+    if (!r || !r.ok) return { valido: false, falhou: true, erro: tr('Não foi possível conferir o cupom agora. Tente de novo em instantes.') };
+    if (!r.valido || !r.cupom) return { valido: false, erro: tr('Cupom inválido ou indisponível. Confira o código.') };
+    const cupom = {
+      codigo: String(r.cupom.codigo), percentual: Number(r.cupom.percentual),
+      valor_faixa: r.cupom.valor_faixa == null ? null : Number(r.cupom.valor_faixa),
+      percentual_faixa: r.cupom.percentual_faixa == null ? null : Number(r.cupom.percentual_faixa)
+    };
+    if (!FORMATO_CUPOM.test(cupom.codigo) || !(cupom.percentual > 0)) return { valido: false, erro: tr('Cupom inválido ou indisponível. Confira o código.') };
+    salvarCupom(cupom);
+    return { valido: true, cupom };
+  }
+
+  // Campo "Cupom de desconto" no fim do Monte sua solução.
+  // alvo: elemento vazio; opcoes.valor(): { valor: número | null, aPartirDe: boolean } do investimento mostrado.
+  function campoCupom(alvo, opcoes) {
+    if (!alvo) return;
+    const valorAtual = () => (opcoes && typeof opcoes.valor === 'function' ? opcoes.valor() : null) || { valor: null };
+    const id = 'cupom-' + Math.random().toString(36).slice(2, 8);
+    alvo.classList.add('cogit-cupom');
+    function render(mensagem, tipo) {
+      const cupom = cupomSalvo();
+      const msg = mensagem ? '<p class="cogit-cupom-msg" data-tipo="' + (tipo || '') + '" role="status">' + esc(mensagem) + '</p>' : '<p class="cogit-cupom-msg" role="status"></p>';
+      if (!cupom) {
+        alvo.innerHTML = '<label class="cogit-cupom-rotulo" for="' + id + '">' + esc(tr('Tem um cupom de desconto?')) + '</label>'
+          + '<div class="cogit-cupom-linha"><input type="text" id="' + id + '" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="' + esc(tr('Digite o código')) + '">'
+          + '<button type="button" class="cogit-cupom-aplicar">' + esc(tr('Aplicar cupom')) + '</button></div>' + msg;
+        const campo = alvo.querySelector('input');
+        const botao = alvo.querySelector('.cogit-cupom-aplicar');
+        const aplicar = async () => {
+          botao.disabled = true;
+          botao.textContent = tr('Conferindo...');
+          const r = await conferirCupom(campo.value);
+          if (r.valido) { render(tr('Cupom ' + r.cupom.codigo + ' aplicado com sucesso!'), 'ok'); alvo.querySelector('.cogit-cupom-remover').focus(); return; }
+          botao.disabled = false;
+          botao.textContent = tr('Aplicar cupom');
+          const el = alvo.querySelector('.cogit-cupom-msg');
+          el.textContent = r.erro;
+          el.dataset.tipo = 'erro';
+          campo.focus();
+        };
+        botao.addEventListener('click', aplicar);
+        // Enter no campo aplica o cupom (e não envia o formulário em volta)
+        campo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); aplicar(); } });
+        return;
+      }
+      const v = valorAtual();
+      let resumo;
+      if (v.valor > 0) {
+        const p = percentualDoCupom(cupom, v.valor);
+        const desconto = Math.round(v.valor * p) / 100;
+        resumo = v.aPartirDe
+          ? tr(pct(p) + ' de desconto: − ' + brl(desconto) + ' sobre a estimativa (a partir de ' + brl(v.valor - desconto) + ').')
+          : tr(pct(p) + ' de desconto: − ' + brl(desconto) + '. Novo total: ' + brl(v.valor - desconto) + '.');
+      } else {
+        resumo = regraDoCupom(cupom);
+      }
+      alvo.innerHTML = '<div class="cogit-cupom-aplicado"><p><strong>' + esc(tr('Cupom ' + cupom.codigo + ' aplicado')) + '</strong>'
+        + '<span class="cogit-cupom-desconto">' + esc(resumo) + '</span>'
+        + '<small>' + esc(regraDoCupom(cupom) + ' ' + tr('O cupom vai junto para a plataforma e o desconto entra no pagamento, sobre o valor aprovado pela equipe.')) + '</small></p>'
+        + '<button type="button" class="cogit-cupom-remover">' + esc(tr('Remover cupom')) + '</button></div>' + msg;
+      alvo.querySelector('.cogit-cupom-remover').addEventListener('click', () => {
+        removerCupom();
+        render(tr('Cupom removido.'), 'ok');
+        alvo.querySelector('input').focus();
+      });
+    }
+    render();
+    return { atualizar: () => render() };
+  }
+
+  return { appUrl: APP_URL, montar, link, irParaPlataforma, enviarComPersonalizacao, salvarSessao, lerSessao, limparSessao,
+    cupomSalvo, conferirCupom, removerCupom, percentualDoCupom, campoCupom };
 })();

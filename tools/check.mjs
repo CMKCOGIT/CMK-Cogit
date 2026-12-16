@@ -7,7 +7,7 @@ import {spawnSync} from 'node:child_process';
 const root=path.resolve(import.meta.dirname,'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);}
-let checks=0;function check(label,fn){fn();checks++;console.log('PASS',label);}
+let checks=0;const pendentes=[];function check(label,fn){const r=fn();if(r&&typeof r.then==='function'){pendentes.push(r.then(()=>{checks++;console.log('PASS',label);}));return;}checks++;console.log('PASS',label);}
 // Os templates em /templates são sites independentes, verificados por tools/templates/check.mjs.
 // /docs é documentação interna (styleguide), fora da hospedagem.
 const files=walk(root).filter(f=>!f.includes(path.sep+'tools'+path.sep)&&!f.includes(path.sep+'templates'+path.sep)&&!f.includes(path.sep+'docs'+path.sep)&&!f.includes(path.sep+'.git'+path.sep));
@@ -147,6 +147,20 @@ check('Home diagnostic sends to the platform instead of WhatsApp',()=>{
  assert.match(result,/CogitHandoff\.irParaPlataforma/);assert.doesNotMatch(result,/wa\.me|hero-btn-whatsapp/);assert.doesNotMatch(source,/renderInvite/);
  for(const page of ['monte-sua-solucao.html'])assert.ok(read(page).indexOf('src="js/handoff.js')>0&&read(page).indexOf('src="js/handoff.js')<read(page).indexOf('src="js/components.js'),page);
 });
+check('Cupom: conferido na plataforma, guardado neste navegador e levado no link só com o código',async()=>{
+ const {e,app,handoff}=configuratorTest();app.toggleService('landing-page');app.selectSolutionModel('modelos-prontos','landing-page');
+ const decode=link=>JSON.parse(Buffer.from(new URL(link).hash.replace('#cfg=',''),'base64url').toString('utf8'));
+ assert.equal(decode(handoff.link(app.buildHandoff())).cupom,undefined,'sem cupom, nada no link');
+ const pedidos=[];e.context.fetch=async url=>{pedidos.push(url);const c=new URL(url).searchParams.get('cupom');return {json:async()=>c==='AQUIRP'?{ok:true,valido:true,cupom:{codigo:'AQUIRP',percentual:10,valor_faixa:1000,percentual_faixa:20}}:{ok:true,valido:false}};};
+ assert.equal((await handoff.conferirCupom('')).valido,false);assert.equal((await handoff.conferirCupom('<b>')).valido,false);assert.equal(pedidos.length,0,'formato inválido nem consulta');
+ assert.equal((await handoff.conferirCupom('NAOEXISTE')).valido,false);assert.equal(handoff.cupomSalvo(),null);
+ const ok=await handoff.conferirCupom(' aquirp ');assert.equal(ok.valido,true);assert.equal(new URL(pedidos.at(-1)).origin+new URL(pedidos.at(-1)).pathname,'https://app.cmkcogit.com.br/api/solicitacoes');
+ const payload=decode(handoff.link(app.buildHandoff()));assert.equal(payload.cupom,'AQUIRP');assert.ok(!('percentual'in payload)&&!('desconto'in payload),'só o código vai no link');
+ assert.equal(handoff.percentualDoCupom(handoff.cupomSalvo(),999.99),10);assert.equal(handoff.percentualDoCupom(handoff.cupomSalvo(),1000),20);
+ e.context.fetch=async()=>{throw Error('offline');};const off=await handoff.conferirCupom('AQUIRP');assert.equal(off.valido,false);assert.equal(off.falhou,true);assert.equal(handoff.cupomSalvo().codigo,'AQUIRP','falha de rede não apaga o cupom já conferido');
+ handoff.removerCupom();assert.equal(decode(handoff.link(app.buildHandoff())).cupom,undefined);
+ const src=read('js/configurator.js')+read('js/components.js');assert.equal((src.match(/CogitHandoff\.campoCupom\(/g)||[]).length,2,'campo no configurador e no diagnóstico');
+});
 check('Configurator selection is restored from this browser without free text',()=>{
  const first=configuratorTest();first.app.toggleService('landing-page');first.app.selectSolutionModel('modelos-prontos','landing-page');
  const saved=JSON.parse(first.e.storage.get('cogit_cfg_sessao_v1'));assert.equal(saved.services[0].serviceId,'landing-page');assert.ok(!JSON.stringify(saved).includes('notes'));
@@ -187,4 +201,5 @@ check('Black: botão da home, página /blackcogit e rota limpa',()=>{
  for(const [a,b] of [['#121314','#F3F3F1'],['#1A2C52','#F3F3F1'],['#8EA6D8','#121314'],['#55595E','#FFFFFF'],['#1A2C52','#FFFFFF']])assert.ok(contrast(a,b)>=4.5,a+' / '+b);
 });
 
+await Promise.all(pendentes);
 console.log(`\n${checks} checks passed. ${html.length} HTML files inspected. Browser layout and interaction review are separate.`);

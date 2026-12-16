@@ -163,3 +163,42 @@
 
 /* o título recebe foco ao trocar de etapa (leitores de tela anunciam); sem contorno visual nele */
 .page-configurator .dx-title:focus, .page-configurator .dx-title:focus-visible { outline: none !important; box-shadow: none !important; }
+
+/* ---------- Cupom de desconto (fim do Monte sua solução; js/handoff.js > campoCupom) ----------
+   Herda as cores do painel em volta (painel "Investimento" do diagnóstico e etapa final do configurador). */
+.cogit-cupom { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 16px; }
+.cogit-cupom-rotulo { font-size: 14px; font-weight: 700; }
+.cogit-cupom-linha { display: flex; flex-wrap: wrap; gap: 8px; }
+.cogit-cupom-linha input {
+  flex: 1 1 150px; width: 100%; min-width: 0; min-height: 44px; padding: 0 12px;
+  font: inherit; font-size: 15px; letter-spacing: .04em; text-transform: uppercase;
+  color: inherit; background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 2px;
+}
+.cogit-cupom-linha input::placeholder { text-transform: none; letter-spacing: 0; color: color-mix(in srgb, currentColor 55%, transparent); }
+.cogit-cupom-linha input:focus-visible { outline: 2px solid #8EA6D8; outline-offset: 1px; }
+.cogit-cupom button {
+  flex: 0 0 auto; min-height: 44px; padding: 0 16px;
+  font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  color: inherit; background: transparent;
+  border: 1px solid currentColor; border-radius: 2px;
+}
+/* sem espaço ao lado do campo, o botão desce e ocupa a linha toda */
+.cogit-cupom-linha .cogit-cupom-aplicar { flex: 1 0 auto; }
+.cogit-cupom button:hover, .cogit-cupom button:focus-visible { background: color-mix(in srgb, currentColor 10%, transparent); }
+.cogit-cupom button:disabled { opacity: .6; cursor: progress; }
+.cogit-cupom-msg { margin: 0; font-size: 14px; }
+.cogit-cupom-msg:empty { display: none; }
+.cogit-cupom-msg[data-tipo="erro"] { color: #C2410C; }
+.cogit-cupom-msg[data-tipo="ok"] { color: #15803D; }
+.cogit-cupom-aplicado {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px;
+  padding: 12px 14px; border: 1px solid color-mix(in srgb, #16A34A 55%, transparent); border-radius: 2px;
+  background: color-mix(in srgb, #16A34A 8%, transparent);
+}
+.cogit-cupom-aplicado p { display: grid; gap: 4px; margin: 0; flex: 1 1 220px; }
+.cogit-cupom-aplicado strong { font-size: 15px; }
+.cogit-cupom-desconto { font-size: 15px; font-weight: 600; }
+.cogit-cupom-aplicado small { font-size: 13px; line-height: 1.45; opacity: .8; }
+.cogit-cupom-aplicado button { min-height: 36px; padding: 0 12px; font-size: 13px; }
+.dx-aside .dx-cupom { margin-top: 4px; }

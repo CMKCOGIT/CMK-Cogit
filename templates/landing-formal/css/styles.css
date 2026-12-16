@@ -185,7 +185,8 @@ html[data-mode="production"] .slot-ph { display: none; }
 .project-list { display: grid; gap: clamp(24px, 3vw, 40px); }
 .project { display: grid; grid-template-columns: 1.1fr 1fr; background: var(--c-bg); border: 1px solid var(--line); }
 .project:nth-child(even) .slot-project { order: 2; }
-.slot-project { aspect-ratio: 16 / 10; height: 100%; }
+/* largura da coluna: com altura 100% e proporção fixa, a foto passava da coluna (e da tela em 1024 px) */
+.slot-project { aspect-ratio: 16 / 10; width: 100%; height: 100%; }
 .project-body { display: flex; flex-direction: column; justify-content: center; padding: clamp(26px, 4vw, 52px); }
 .project-meta { margin-bottom: 10px; color: var(--c-accent); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .project-tools { font-size: .93rem; }

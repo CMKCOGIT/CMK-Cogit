@@ -493,6 +493,40 @@ const casesData = [
     ctaText: 'Ver site ao vivo',
     link: 'https://www.kevinlincoln.com.br/',
     showOnHome: false
+  },
+  {
+    id: 'aqui-e-rio-preto',
+    title: 'Aqui é Rio Preto',
+    segment: 'Mídia local / Notícias e entretenimento',
+    status: 'No ar',
+    statusTag: 'PROJETO NO AR',
+    solution: 'Site do Aqui é Rio Preto, perfil de humor, fatos e informação de São José do Rio Preto com mais de 380 mil seguidores. Reúne as notícias da cidade, os parceiros do perfil e um caminho direto para o comércio local anunciar.',
+    highlights: [
+      'Notícias e acontecimentos da cidade em destaque',
+      'Página de parceiros e de conteúdo do perfil',
+      'Anúncios do comércio local direto pelo WhatsApp'
+    ],
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Design Responsivo', 'SEO'],
+    ctaText: 'Ver site ao vivo',
+    link: 'https://aquieriopreto.cmkcogit.com.br/',
+    showOnHome: false
+  },
+  {
+    id: 'blog-ejn',
+    title: 'Blog EJN',
+    segment: 'Educação / Empreendedorismo jovem',
+    status: 'No ar',
+    statusTag: 'PROJETO NO AR',
+    solution: 'Blog da Escola Jovens de Negócios, ONG que leva educação empreendedora a alunos de escolas públicas. Publicações sobre empreendedorismo, tecnologia, mercado de trabalho e histórias de transformação, com busca, newsletter e o PodJovens, podcast oficial do EJN.',
+    highlights: [
+      'Busca por tema, pessoa, assunto e período',
+      'Newsletter gratuita com as novas matérias',
+      'Espaço do PodJovens, o podcast oficial do EJN'
+    ],
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Design Responsivo', 'SEO'],
+    ctaText: 'Ver site ao vivo',
+    link: 'https://escolajovensdenegocios.com/blog/',
+    showOnHome: false
   }
 ];
 

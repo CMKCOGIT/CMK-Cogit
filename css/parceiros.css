@@ -1,0 +1,121 @@
+/* Parceiros & collabs — fichas de parceiro com prévia do projeto.
+   Usa a base da página Sobre (body.page-about-v2: herói, títulos, revelação e CTA). */
+.page-parceiros .pc-lista { padding: clamp(4rem,8vw,7rem) 0; }
+.page-parceiros .pc-fichas { display: grid; gap: clamp(1.5rem,4vw,2.5rem); }
+
+.page-parceiros .pc-ficha {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);
+  overflow: hidden;
+  border: 1px solid var(--color-neutral-300, #D9DAD6);
+  border-radius: 2px;
+  background: #fff;
+  color: var(--color-navy-900, #121314);
+  scroll-margin-top: calc(var(--header-h, 72px) + 16px);
+}
+.page-parceiros .pc-ficha:nth-child(even) .pc-previa { order: 2; }
+
+.page-parceiros .pc-previa {
+  position: relative;
+  display: block;
+  min-height: 100%;
+  overflow: hidden;
+  border-right: 1px solid var(--color-neutral-300, #D9DAD6);
+  background: var(--color-neutral-200, #E6E6E2);
+}
+.page-parceiros .pc-ficha:nth-child(even) .pc-previa { border-right: 0; border-left: 1px solid var(--color-neutral-300, #D9DAD6); }
+.page-parceiros .pc-previa img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1200 / 717;
+  object-fit: cover;
+  object-position: left top;
+  transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.page-parceiros .pc-previa:hover img,
+.page-parceiros .pc-previa:focus-visible img { transform: scale(1.03); }
+.page-parceiros .pc-previa-rotulo {
+  position: absolute;
+  right: .75rem;
+  bottom: .75rem;
+  padding: .35rem .65rem;
+  border-radius: 2px;
+  background: var(--color-navy-900, #121314);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.page-parceiros .pc-corpo { display: flex; flex-direction: column; gap: 1.1rem; padding: clamp(1.5rem,4vw,3rem); }
+.page-parceiros .pc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .9rem;
+  margin: 0;
+  color: var(--color-neutral-600, #55595E);
+  font-size: .8rem;
+}
+.page-parceiros .pc-status {
+  padding: .2rem .65rem;
+  border: 1px solid var(--color-brand-200, #B9C7E6);
+  border-radius: 2px;
+  color: var(--color-brand-600, #1A2C52);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.page-parceiros .pc-ficha h2 {
+  margin: 0;
+  color: var(--color-navy-900, #121314);
+  font-size: clamp(1.6rem,1.1rem + 2vw,2.5rem);
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+.page-parceiros .pc-ficha h2 span { color: var(--color-brand-600, #1A2C52); }
+.page-parceiros .pc-corpo > p { margin: 0; color: var(--color-neutral-600, #55595E); font-size: 1rem; line-height: 1.7; }
+
+.page-parceiros .pc-collab {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1px;
+  margin: .25rem 0 0;
+  overflow: hidden;
+  border: 1px solid var(--color-neutral-300, #D9DAD6);
+  border-radius: 2px;
+  background: var(--color-neutral-300, #D9DAD6);
+}
+.page-parceiros .pc-collab > div { padding: 1rem 1.1rem; background: var(--color-neutral-50, #F8F8F6); }
+.page-parceiros .pc-collab dt { margin-bottom: .3rem; color: var(--color-navy-900, #121314); font-size: .92rem; font-weight: 700; }
+.page-parceiros .pc-collab dd { margin: 0; color: var(--color-neutral-600, #55595E); font-size: .86rem; line-height: 1.55; }
+
+.page-parceiros .pc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.4rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-neutral-300, #D9DAD6);
+}
+.page-parceiros .pc-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--color-brand-600, #1A2C52);
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--color-brand-200, #B9C7E6);
+  text-underline-offset: .25em;
+  overflow-wrap: anywhere;
+}
+.page-parceiros .pc-links a:hover { text-decoration-color: currentColor; }
+
+@media (max-width: 900px) {
+  .page-parceiros .pc-ficha { grid-template-columns: 1fr; }
+  .page-parceiros .pc-ficha:nth-child(even) .pc-previa { order: 0; border-left: 0; }
+  .page-parceiros .pc-previa,
+  .page-parceiros .pc-ficha:nth-child(even) .pc-previa { border-right: 0; border-bottom: 1px solid var(--color-neutral-300, #D9DAD6); }
+  .page-parceiros .pc-previa img { height: auto; }
+}

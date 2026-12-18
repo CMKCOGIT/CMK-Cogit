@@ -56,6 +56,7 @@ PAGES = {
     'monte-sua-solucao.html': ('Monte sua solução', 'home', []),
     'como-trabalhamos.html': ('Como trabalhamos', 'home', []),
     'sobre.html': ('Sobre & projetos', 'home', []),
+    'parceiros.html': ('Parceiros & collabs', 'home', []),
     'ajuda.html': ('Ajuda e dúvidas frequentes', 'home', []),
     'contato.html': ('Contato', 'home', []),
     'privacidade.html': ('Política de Privacidade', 'home', []),
